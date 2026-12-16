@@ -8,15 +8,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="ARANDU prueba A">
-<meta name="application-name" content="ARANDU">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="ARANDU PRUEBA">
+<meta name="application-name" content="ARANDU PRUEBA">
 <meta name="theme-color" content="#0e1210">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<link rel="apple-touch-icon" href="icono-180.png">
-<link rel="icon" type="image/png" href="icono-192.png">
-<title>ARANDU prueba A</title>
+<link rel="apple-touch-icon" href="icono-prueba-180.png">
+<link rel="icon" type="image/png" href="icono-prueba-192.png">
+<title>ARANDU PRUEBA</title>
 <style>
   html, body { margin: 0; height: 100%; background: #0e1210; overflow: hidden; }
   #arriba, #abajo { position: fixed; left: 0; right: 0; background: #0e1210; z-index: 1; }
@@ -36,14 +36,14 @@
 </style>
 </head>
 <body>
-<div id="arriba"></div><div id="abajo"></div><div id="sonda"></div><div id="diag"></div>
-<div id="aviso"><img src="icono-180.png" alt=""><span id="txt">Cargando Arandu…</span><p id="ayuda"></p></div>
+<div id="arriba"></div><div id="abajo"></div><div id="sonda"></div><div id="diag" hidden></div>
+<div id="aviso"><img src="icono-prueba-180.png" alt=""><span id="txt">Cargando Arandu de PRUEBA…</span><p id="ayuda"></p></div>
 <div id="marco"><iframe id="app" title="Arandu" allow="web-share; clipboard-read; clipboard-write; fullscreen; camera; microphone; geolocation"></iframe></div>
 <script>
 (function () {
   'use strict';
-  var PRE = 'arandu:';               // lo que guarda la app, copiado acá (más el final del id de la implementación)
-  var ID = 'cascara:id';              // implementación de Apps Script que se abre
+  var PRE = 'arandu-prueba:';               // lo que guarda la app, copiado acá (más el final del id de la implementación)
+  var ID = 'cascara-prueba:id';              // implementación de Apps Script que se abre
   var ADENTRO = /^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/; // marco donde corre la app de Apps Script
   var app = document.getElementById('app');
 
@@ -83,13 +83,13 @@
     var ab = document.getElementById('abajo'); ab.style.bottom = 'auto'; ab.style.top = (H - b) + 'px'; ab.style.height = (b + 200) + 'px';
     document.getElementById('arriba').style.height = t + 'px';
     var d = document.getElementById('diag');
-    if (d && !d.hidden) d.textContent = 'Prueba A de pantalla\n' + (app0 ? 'modo app' : 'en Safari') + ' · pantalla ' + screen.width + '×' + screen.height +
+    if (d && !d.hidden) d.textContent = 'Prueba B de pantalla\n' + (app0 ? 'modo app' : 'en Safari') + ' · pantalla ' + screen.width + '×' + screen.height +
       '\nventana ' + window.innerWidth + '×' + ih + ' · usado ' + H + '\narriba ' + t + ' · abajo ' + b + (MEDIDA ? '\n' + MEDIDA : '');
   }
   ubicar();
   window.addEventListener('resize', ubicar); window.addEventListener('orientationchange', function () { setTimeout(ubicar, 300); });
   setTimeout(ubicar, 500); setTimeout(ubicar, 1500);
-  setTimeout(function () { document.getElementById('diag').hidden = true; }, 12000);
+  
   function pintar(arriba, abajo) {
     var ok = /^(#[0-9a-f]{3,8}|rgba?\([0-9., ]+\))$/i;
     if (!ok.test(arriba || '')) return;
@@ -111,7 +111,7 @@
     } else if (m.tipo === 'guardar' && typeof m.k === 'string' && m.k.length < 300) {
       poner(PRE + m.k, m.v === null ? null : String(m.v));
     } else if (m.tipo === 'medida') { // lo que mide la app por dentro (desde la 0.74): para la prueba
-      APP74 = true; MEDIDA = 'app ' + m.ih + ' · barra hasta ' + m.nav; var dg = document.getElementById('diag'); dg.hidden = false; ubicar(); setTimeout(function () { dg.hidden = true; }, 10000);
+      APP74 = true; MEDIDA = 'app ' + m.ih + ' · barra hasta ' + m.nav; ubicar();
     } else if (m.tipo === 'color') {
       pintar(m.arriba, m.abajo); setTimeout(mostrar, 80);
     }
