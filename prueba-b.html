@@ -78,7 +78,7 @@
     var ih = window.innerHeight, H = Math.max(ih, document.documentElement.clientHeight || 0);
     var app0 = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
     var vertical = window.innerWidth < window.innerHeight;
-    if (app0 && vertical && screen.height > H && screen.height - H < 140) H = screen.height;
+    if (navigator.standalone === true && vertical && screen.height > H && screen.height - H < 140) H = screen.height; // solo iPhone instalado (en Android no hace falta)
     marco.style.top = t + 'px'; marco.style.bottom = 'auto'; marco.style.height = Math.max(200, H - t - (APP74 ? 0 : b)) + 'px'; ABAJO = b; ALTO = H; // la app 0.74 o más nueva estira su barra hasta el borde
     var ab = document.getElementById('abajo'); ab.style.bottom = 'auto'; ab.style.top = (H - b) + 'px'; ab.style.height = (b + 200) + 'px';
     document.getElementById('arriba').style.height = t + 'px';
