@@ -71,6 +71,7 @@
 
   // PRUEBA 0.74 (16/12/2026): instalada como app, iOS 26 deja el alto de la página ~60 pt corto abajo. Se ubica todo en píxeles
   // con el alto real de la pantalla (screen.height en modo app, en vertical) y lo que sobra abajo se pinta del color de abajo.
+  var ABAJO = 0, ALTO = 0, MEDIDA = '', APP74 = false;
   var marco = document.getElementById('marco'), sonda = document.getElementById('sonda'), colAbajo = '#0e1210';
   function ubicar() {
     var cs = getComputedStyle(sonda), t = parseFloat(cs.paddingTop) || 0, b = parseFloat(cs.paddingBottom) || 0;
@@ -78,12 +79,12 @@
     var app0 = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
     var vertical = window.innerWidth < window.innerHeight;
     if (app0 && vertical && screen.height > H && screen.height - H < 140) H = screen.height;
-    marco.style.top = t + 'px'; marco.style.bottom = 'auto'; marco.style.height = Math.max(200, H - t - b) + 'px';
+    marco.style.top = t + 'px'; marco.style.bottom = 'auto'; marco.style.height = Math.max(200, H - t - (APP74 ? 0 : b)) + 'px'; ABAJO = b; ALTO = H; // la app 0.74 o más nueva estira su barra hasta el borde
     var ab = document.getElementById('abajo'); ab.style.bottom = 'auto'; ab.style.top = (H - b) + 'px'; ab.style.height = (b + 200) + 'px';
     document.getElementById('arriba').style.height = t + 'px';
     var d = document.getElementById('diag');
     if (d && !d.hidden) d.textContent = 'Prueba A de pantalla\n' + (app0 ? 'modo app' : 'en Safari') + ' · pantalla ' + screen.width + '×' + screen.height +
-      '\nventana ' + window.innerWidth + '×' + ih + ' · usado ' + H + '\narriba ' + t + ' · abajo ' + b;
+      '\nventana ' + window.innerWidth + '×' + ih + ' · usado ' + H + '\narriba ' + t + ' · abajo ' + b + (MEDIDA ? '\n' + MEDIDA : '');
   }
   ubicar();
   window.addEventListener('resize', ubicar); window.addEventListener('orientationchange', function () { setTimeout(ubicar, 300); });
@@ -105,10 +106,12 @@
     if (m.tipo === 'hola') {
       var datos = {};
       try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(PRE) === 0) datos[k.slice(PRE.length)] = localStorage.getItem(k); } } catch (e) { /* nada */ }
-      ev.source.postMessage({ arandu: 1, tipo: 'datos', datos: datos }, ev.origin);
+      ev.source.postMessage({ arandu: 1, tipo: 'datos', datos: datos, pantalla: { abajo: ABAJO, alto: ALTO } }, ev.origin);
       setTimeout(mostrar, 1200); // por si el color tarda
     } else if (m.tipo === 'guardar' && typeof m.k === 'string' && m.k.length < 300) {
       poner(PRE + m.k, m.v === null ? null : String(m.v));
+    } else if (m.tipo === 'medida') { // lo que mide la app por dentro (desde la 0.74): para la prueba
+      APP74 = true; MEDIDA = 'app ' + m.ih + ' · barra hasta ' + m.nav; var dg = document.getElementById('diag'); dg.hidden = false; ubicar(); setTimeout(function () { dg.hidden = true; }, 10000);
     } else if (m.tipo === 'color') {
       pintar(m.arriba, m.abajo); setTimeout(mostrar, 80);
     }
