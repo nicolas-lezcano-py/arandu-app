@@ -2,7 +2,7 @@
  "id": "/arandu-app/",
  "name": "Arandu",
  "short_name": "Arandu",
- "start_url": "/arandu-app/",
+ "start_url": "/arandu-app/?d=AKfycbzziF6zbr4OBSzY8IUh_AUhajDnr1KxlH-3WabqFBK2UZvy3TCGTga-8oHJZlL1k5kYmQ",
  "scope": "/arandu-app/",
  "display": "standalone",
  "background_color": "#0e1210",
