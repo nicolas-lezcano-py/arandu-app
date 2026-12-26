@@ -70,15 +70,17 @@
   }
   function aviso(t, ayuda) { document.getElementById('aviso').classList.add('error'); document.getElementById('txt').textContent = t; document.getElementById('ayuda').textContent = ayuda || ''; }
 
+  // Metida en una página ajena no abre nada: esa página podría cambiar el marco de adentro por otra app y pedir lo guardado.
+  if (window.top !== window) { aviso('Arandu no se abre dentro de otra página', ''); return; }
   // Qué implementación abrir: esta página abre solo la suya. Con cualquier otro id en el enlace no se abre nada: una página ajena se vería con el nombre y el ícono de Arandu.
-  // Sin id en el enlace (íconos viejos) alcanza con que este equipo ya haya abierto Arandu.
+  // Sin id en el enlace (íconos viejos y botones de las extensiones) abre la suya.
   var PROPIA = 'AKfycbzziF6zbr4OBSzY8IUh_AUhajDnr1KxlH-3WabqFBK2UZvy3TCGTga-8oHJZlL1k5kYmQ',
     PRUEBA = 'AKfycbzXada0_a6j_cgLkws7FkyH2BPP45h1NlIYwbGa3LXkXiabmsDeO3M_eEGDDc59_Ocq'; // tiene su propia página
-  var d = new URLSearchParams(location.search).get('d'), id = d || (leer(ID) ? PROPIA : '');
-  if (id === PRUEBA) { location.replace('/arandu-prueba/'); return; }
+  var d = new URLSearchParams(location.search).get('d'), id = d || PROPIA;
+  if (id === PRUEBA) { location.replace('/arandu-prueba/?d=' + PRUEBA); return; }
   if (id !== PROPIA) {
-    aviso('Falta el enlace de Arandu', 'Abrir el enlace completo de Arandu (termina en ?d=…) y agregarlo a la pantalla de inicio desde ahí.');
-    if (leer(ID)) { var ir = document.createElement('a'); ir.id = 'abrir'; ir.textContent = 'Abrir Arandu'; ir.href = '?d=' + PROPIA; document.getElementById('ayuda').after(ir); } // equipo que ya abrió Arandu: entra desde acá
+    aviso('Este enlace no es de Arandu', 'No ingresar el PIN desde ese enlace. Para entrar al sistema:');
+    var ir = document.createElement('a'); ir.id = 'abrir'; ir.textContent = 'Abrir Arandu'; ir.href = '?d=' + PROPIA; document.getElementById('ayuda').after(ir);
     return;
   }
   poner(ID, id);
